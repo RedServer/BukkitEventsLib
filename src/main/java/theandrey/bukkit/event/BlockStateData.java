@@ -7,10 +7,10 @@ import org.bukkit.Material;
 /**
  * Просто хранить информацию о блоке
  */
-public final class BlockStateData {
+public class BlockStateData {
 
-	private final Material type;
-	private final int meta;
+	protected final Material type;
+	protected final int meta;
 
 	/**
 	 * @param type Material блока

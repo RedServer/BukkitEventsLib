@@ -21,11 +21,11 @@ import org.bukkit.plugin.Plugin;
  * Bukkit сначала делает снимок, затем ставит блок и отправляет событие. Эта реализация блока позволяет обойтись без создания снимка. Она лишь иммитирует изменение блока.
  * @author Andrey
  */
-public final class FakeBlockImpl implements Block {
+public class FakeBlockImpl implements Block {
 
-	private final Block block;
-	private Material material;
-	private byte metadata;
+	protected final Block block;
+	protected Material material;
+	protected byte metadata;
 
 	/**
 	 * Конструктор

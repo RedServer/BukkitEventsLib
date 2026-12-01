@@ -10,7 +10,7 @@ import theandrey.bukkit.event.api.IMachineType;
  * Причина взрыва по умолчанию, если неизвестно чем был вызван.
  * Разрушения допускаются только на свободной территории.
  */
-public final class DefaultExplosionCause implements ExplosionCause {
+public class DefaultExplosionCause implements ExplosionCause {
 
 	@Nullable
 	@Override
