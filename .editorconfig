@@ -1,3 +1,5 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
 root = true
 
 [*]
@@ -8,7 +10,36 @@ indent_style = tab
 insert_final_newline = true
 trim_trailing_whitespace = true
 tab_width = 4
+max_line_length = 160
+# IDEA
+ij_groovy_align_multiline_list_or_map = false
+ij_groovy_align_named_args_in_map = false
+ij_groovy_imports_layout = unset
+ij_java_space_before_if_parentheses = true
+ij_java_space_before_for_parentheses = true
+ij_java_space_before_try_parentheses = true
+ij_java_space_before_catch_parentheses = true
+ij_java_space_before_while_parentheses = true
+ij_java_space_before_switch_parentheses = true
+ij_java_space_before_synchronized_parentheses = true
+ij_java_space_after_type_cast = false
+ij_java_blank_lines_after_class_header = 1
+ij_java_if_brace_force = if_multiline
+ij_java_for_brace_force = if_multiline
+ij_java_while_brace_force = if_multiline
+ij_java_do_while_brace_force = if_multiline
+ij_java_imports_layout = java.**, javax.**, |, *
+ij_java_class_count_to_use_import_on_demand = 10
+ij_java_names_count_to_use_import_on_demand = 10
+ij_java_doc_add_blank_line_after_description = false
+ij_java_doc_align_exception_comments = false
+ij_java_doc_align_param_comments = false
+ij_java_doc_do_not_wrap_if_one_line = true
+ij_xml_space_inside_empty_tag = true
+
+[*.{json,info,mcmeta,yml,yaml}]
+indent_style = space
+indent_size = 2
 
 [*.md]
-indent_style = space
 trim_trailing_whitespace = false

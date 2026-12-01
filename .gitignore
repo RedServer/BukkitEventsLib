@@ -1,10 +1,18 @@
-# Gradle
-/.gradle
-/build
+/.gradle/
+/.idea/
+/.vscode/
+/.settings/
+/build/
+/out/
+/run/
+/bin/
+/tmp/
 
-# IDEA
-/.idea
-/out
+.project
+.loadpath
+.metadata
+.cache-main
+.worksheet
 
 # OS
 Thumbs.db

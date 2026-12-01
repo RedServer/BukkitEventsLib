@@ -3,7 +3,7 @@ buildscript {
 		mavenCentral()
 		maven {
 			name = 'forge'
-			url = getProperty('net.minecraftforge.repository.url')
+			url = 'https://maven.minecraftforge.net/'
 		}
 	}
 	dependencies {
@@ -22,9 +22,11 @@ repositories {
 
 apply plugin: 'java-library'
 apply plugin: 'forge'
+apply plugin: 'idea'
 apply plugin: 'maven-publish'
 
 // Project settings
+archivesBaseName = 'BukkitEventsLib'
 sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
 
 tasks.withType(JavaCompile).configureEach {
@@ -33,22 +35,32 @@ tasks.withType(JavaCompile).configureEach {
 
 minecraft {
 	version = '1.7.10-10.13.4.1614-1.7.10'
+	runDir = 'run'
+}
+
+idea {
+	module {
+		inheritOutputDirs = true
+		excludeDirs += rootProject.file('run')
+	}
 }
 
 dependencies {
 	api 'org.bukkit:bukkit:1.7.10-R0.1'
 }
 
-jar {
-	manifest {
-		attributes 'FMLCorePluginContainsFMLMod': 'true'
-		attributes 'FMLCorePlugin': 'theandrey.bukkit.asm.LoadingPlugin'
-	}
+def jarManifest = manifest {
+	attributes 'FMLCorePluginContainsFMLMod': 'true'
+	attributes 'FMLCorePlugin': project.property('fml_core_plugin')
+}
+
+tasks.named('jar', Jar) {
+	manifest = jarManifest
 }
 
 tasks.register('devJar', Jar) {
 	archiveClassifier.set('dev')
-	manifest = jar.manifest
+	manifest = jarManifest
 	from sourceSets.main.output
 }
 
@@ -58,8 +70,17 @@ tasks.register('sourcesJar', Jar) {
 }
 
 artifacts {
-	archives tasks.devJar
-	archives tasks.sourcesJar
+	archives tasks.named('devJar')
+	archives tasks.named('sourcesJar')
+}
+
+tasks.named('runClient', JavaExec) {
+	systemProperty('fml.coreMods.load', project.property('fml_core_plugin'))
+}
+
+tasks.named('runServer', JavaExec) {
+	systemProperty('fml.coreMods.load', project.property('fml_core_plugin'))
+	args 'nogui'
 }
 
 tasks.withType(GenerateModuleMetadata).configureEach {
@@ -67,23 +88,13 @@ tasks.withType(GenerateModuleMetadata).configureEach {
 }
 
 publishing {
-	repositories {
-		maven {
-			name = 'redserver'
-			url = findProperty('redserver.repository.url')
-			credentials() {
-				username findProperty('redserver.repository.user')
-				password findProperty('redserver.repository.pass')
-			}
-		}
-	}
-
 	publications {
 		maven(MavenPublication) {
 			from components.java
-			artifact devJar
-			artifact sourcesJar
+			artifact tasks.named('devJar')
+			artifact tasks.named('sourcesJar')
 
+			// Remove ForgeGradle dependencies
 			pom.withXml {
 				Node pomNode = asNode()
 				pomNode.dependencies.'*'.findAll() {
