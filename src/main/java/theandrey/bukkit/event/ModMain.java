@@ -1,16 +1,10 @@
 package theandrey.bukkit.event;
 
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.relauncher.Side;
-import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import theandrey.bukkit.event.listener.WorldEventHooks;
-import theandrey.bukkit.event.util.asm.ASMAccessor;
-import theandrey.bukkit.event.util.asm.CraftBukkitAccessor;
 
 /**
  * Главный класс мода
@@ -21,28 +15,18 @@ public final class ModMain {
 
 	public static final String MOD_ID = "BukkitEventsLib";
 	public static final String MOD_NAME = "Bukkit Events Lib";
-	public static final String MOD_VERSION = "1.6";
+	public static final String MOD_VERSION = "1.7";
 	public static final Logger logger = LogManager.getLogger("BukkitEventsLib");
 
-	@Mod.EventHandler
-	public void preInit(FMLPreInitializationEvent event) {
-		if (FMLCommonHandler.instance().getSide() != Side.SERVER) {
-			throw new RuntimeException("This is server mod!");
-		}
-	}
+	@SidedProxy(
+		clientSide = "theandrey.bukkit.event.ClientProxy",
+		serverSide = "theandrey.bukkit.event.ServerProxy"
+	)
+	public static ISidedProxy proxy;
 
 	@Mod.EventHandler
 	public void init(FMLInitializationEvent event) {
-		try {
-			logger.info("Creating ASMAccessor class...");
-			Class<? extends CraftBukkitAccessor> clazz = ASMAccessor.makeAccessorClass();
-			BukkitEventUtils.craftBukkitAccessor = clazz.newInstance();
-			logger.info("Class successfully created.");
-		} catch (ReflectiveOperationException ex) {
-			throw new RuntimeException("Error creating accessor class", ex);
-		}
-
-		MinecraftForge.EVENT_BUS.register(new WorldEventHooks());
+		proxy.init(event);
 	}
 
 }
